@@ -1,0 +1,29 @@
+# environments, sources fetched by the install scripts, outputs
+envs/
+third_party/
+build/
+out/
+logs/
+# kernels generated from the installed Newton (scripts/run_newton_bench.sh setup, run_launch_shape.sh setup,
+# run_isaaclab_train.sh setup)
+newton/pp_cull_gen_*.py
+newton/pp_gather_gen_*.py
+newton/launch/bench_cloth.py
+newton/launch/pp_face_*.py
+newton/launch/pp_edge_*.py
+# figures drawn by scripts/make_figs.sh
+figs/*.pdf
+figs/*.png
+# Python / editor / OS
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+# training artifacts
+*.pt
+*.pth
+*.trace.json.gz
+*.npz
