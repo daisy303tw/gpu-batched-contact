@@ -19,7 +19,10 @@ case $STACK in
   *) echo "STACK must be il3 or main" >&2; exit 1 ;;
 esac
 # the isaaclab CLI starts helpers with the environment's tools, as after "source <env>/bin/activate"
-export VIRTUAL_ENV=$(dirname "$(dirname "$PY")") PATH=$(dirname "$PY"):$PATH TMPDIR=${TMPDIR:-/tmp}
+# Isaac Sim caches downloaded assets under $TMPDIR; a shared /tmp may already hold another user's copy that we
+# cannot write to, so default to a private directory.
+TMPDIR=${TMPDIR:-$OUT_DIR/tmp}; mkdir -p "$TMPDIR"
+export VIRTUAL_ENV=$(dirname "$(dirname "$PY")") PATH=$(dirname "$PY"):$PATH TMPDIR
 
 padenv() {
   case $1 in
